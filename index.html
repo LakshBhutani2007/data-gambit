@@ -47,31 +47,33 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* film */
 #film{position:relative;height:600vh;background:var(--night)}
-.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:48%;background:linear-gradient(transparent,rgba(5,6,8,.74));pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(5,6,8,.55) 45%,rgba(5,6,8,.86));pointer-events:none}
 .cap,.chap,.skip,.tc{z-index:2}
+.stage::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(rgba(5,6,8,.62),transparent);z-index:1;pointer-events:none}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dim{position:absolute;inset:0;background:#000;opacity:0;z-index:3;pointer-events:none}
 .lb{position:absolute;left:0;right:0;height:0;background:#000;z-index:1;transition:height 1.2s var(--ease)}
 .lb.t{top:0}.lb.b{bottom:0}
 @media(min-aspect-ratio:16/10){#film.cine .lb{height:calc((100vh - 100vw/2.39)/2)}}
-@media(min-aspect-ratio:16/10){#film.cine .cap:not(.title){bottom:calc((100vh - 100vw/2.39)/2 + 30px)}}
+@media(min-aspect-ratio:16/10){#film.cine .cap:not(.title){bottom:max(calc((100vh - 100vw/2.39)/2 + 40px),96px)}}
 .fallback{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 110%,#2a2622 0,#0e1116 55%,#07080a 100%)}
-.cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(86px,14vh,140px);max-width:880px;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
-.cap.on{opacity:1;transform:none;pointer-events:auto}
-.cap p{font:500 clamp(22px,2.6vw,36px)/1.18 var(--disp);font-variation-settings:"wdth" 108;letter-spacing:-.012em;max-width:26ch;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.cap .s{display:block;margin-top:14px;font:400 15.5px/1.5 var(--text);color:#cfc5b4;max-width:52ch;text-shadow:0 1px 16px rgba(0,0,0,.7)}
-.title h1{font-size:clamp(58px,11.5vw,184px);font-variation-settings:"wdth" 125;font-weight:600;letter-spacing:-.035em;line-height:.9;max-width:none}
+.cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(96px,14vh,140px);max-width:880px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .18s linear,transform .18s linear,visibility 0s linear .18s;pointer-events:none}
+.cap.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .6s var(--ease) .22s,transform .8s var(--ease) .22s,visibility 0s}
+.cap.title.on{transition-delay:0s}
+.cap p{font:500 clamp(22px,min(2.6vw,5vh),36px)/1.18 var(--disp);font-variation-settings:"wdth" 108;letter-spacing:-.012em;max-width:26ch;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.cap .s{display:block;margin-top:14px;font:400 16px/1.5 var(--text);color:#e9e0d0;max-width:52ch;text-shadow:0 1px 2px rgba(0,0,0,.8),0 1px 18px rgba(0,0,0,.8)}
+.title h1{font-size:clamp(54px,min(11.5vw,16vh),184px);font-variation-settings:"wdth" 125;font-weight:600;letter-spacing:-.035em;line-height:.9;max-width:none}
 .title .lede{margin-top:22px;font:400 clamp(16px,1.5vw,19.5px)/1.5 var(--text);color:#d9cfbf;max-width:46ch;text-shadow:0 1px 18px rgba(0,0,0,.7)}
-.cue{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:#bdb3a2}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:#d9cfbf}
 .cue i{width:1px;height:34px;background:linear-gradient(#bdb3a2,transparent);display:block;animation:cue 2.2s var(--ease) infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.chap{position:absolute;left:var(--gut);right:var(--gut);bottom:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:12.5px;color:#a89c88}
+.chap{position:absolute;left:var(--gut);right:var(--gut);bottom:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:13px;color:#cfc5b4;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .chap div{position:relative;padding-top:10px}
 .chap div::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.14)}
 .chap div b{position:absolute;left:0;top:0;height:2px;width:0;background:#efe6d6;display:block}
 .chap span{white-space:nowrap}
-.tc{position:absolute;right:var(--gut);top:76px;font:500 13px var(--text);color:#d9cfbf}
+.tc{position:absolute;right:var(--gut);top:80px;font:500 13px var(--text);color:#efe6d6;background:rgba(10,10,12,.55);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;backdrop-filter:blur(8px)}.tc:empty{display:none}
 .skip{position:absolute;right:var(--gut);bottom:62px;font-size:13.5px;color:#d9cfbf;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 14px;text-decoration:none;backdrop-filter:blur(8px);transition:background .2s}
 .skip:hover{background:rgba(255,255,255,.14)}
 @media(max-width:600px){.chap span{display:none}.skip{bottom:52px}}
@@ -347,6 +349,10 @@ footer b{color:var(--nink);font:600 22px var(--disp);font-variation-settings:"wd
 .copied.on{opacity:1}
 @media(max-width:600px){.stackm thead{display:none}.stackm tr{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--rule)}.darkband .stackm tr{border-color:var(--nrule)}.stackm td{border:0;padding:3px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.stackm td::before{content:attr(data-l);color:var(--mute);font-size:13px}.darkband .stackm td::before{color:var(--nmute)}.stackm td:first-child{font-weight:500}.stackm td .tag{justify-self:start;align-self:start}}
 .drawing{height:auto!important;aspect-ratio:300/230}
+@media(max-width:600px){.cap{bottom:118px}.cap .s{font-size:15.5px}}
+@media(max-width:900px){.ranklab .race{top:74px;box-shadow:0 -10px 0 var(--paper),0 12px 0 var(--paper),0 13px 0 var(--rule),0 26px 18px -14px rgba(23,20,15,.22)}.ranklab .racebar{height:56px}.ranklab .racebar .tr{height:26px}}
+@media(max-width:900px) and (min-width:701px){.ranklab .race{top:74px}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 </style>
 </head>
